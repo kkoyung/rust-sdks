@@ -67,6 +67,24 @@ for %%p in (add_licenses add_deps ssl_verify_callback_with_native_handle externa
   )
 )
 
+cd build
+
+for %%p in (force_dynamic_crt) do (
+  call git apply --reverse --check --ignore-space-change --ignore-whitespace "%COMMAND_DIR%/patches/%%p.patch" >nul 2>&1
+  if errorlevel 1 (
+    echo Applying patch: %%p.patch
+    call git apply -v --ignore-space-change --ignore-whitespace --whitespace=nowarn "%COMMAND_DIR%/patches/%%p.patch"
+    if errorlevel 1 (
+      echo Error: %%p.patch does not apply. Regenerate it against the pinned WebRTC revision, or reset a partially patched checkout with "git checkout -- ." and rerun.
+      exit /b 1
+    )
+  ) else (
+    echo Patch already applied: %%p.patch
+  )
+)
+
+cd ..
+
 copy ".vpython3" "..\"
 
 cd ..
