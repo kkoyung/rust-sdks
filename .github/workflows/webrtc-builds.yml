@@ -35,15 +35,15 @@ jobs:
             cmd: .\build_windows.cmd
             arch: arm64
 
-          - name: mac
-            os: macos-latest
-            cmd: ./build_macos.sh
-            arch: x64
-
-          - name: mac
-            os: macos-latest
-            cmd: ./build_macos.sh
-            arch: arm64
+          # - name: mac
+          #   os: macos-latest
+          #   cmd: ./build_macos.sh
+          #   arch: x64
+          #
+          # - name: mac
+          #   os: macos-latest
+          #   cmd: ./build_macos.sh
+          #   arch: arm64
 
           - name: linux
             os: ubuntu-latest
@@ -70,18 +70,18 @@ jobs:
             cmd: ./build_android.sh
             arch: x64
 
-          - name: ios
-            out: ios-device-arm64
-            os: macos-latest
-            cmd: ./build_ios.sh
-            arch: arm64
-
-          - name: ios
-            out: ios-simulator-arm64
-            os: macos-latest
-            cmd: ./build_ios.sh
-            arch: arm64
-            buildargs: --environment simulator
+          # - name: ios
+          #   out: ios-device-arm64
+          #   os: macos-latest
+          #   cmd: ./build_ios.sh
+          #   arch: arm64
+          #
+          # - name: ios
+          #   out: ios-simulator-arm64
+          #   os: macos-latest
+          #   cmd: ./build_ios.sh
+          #   arch: arm64
+          #   buildargs: --environment simulator
         profile:
           - release
     #          - debug
