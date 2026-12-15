@@ -1,0 +1,13 @@
+diff --git a/config/win/BUILD.gn b/config/win/BUILD.gn
+index 101c233..9c8cc8c 100644
+--- a/config/win/BUILD.gn
++++ b/config/win/BUILD.gn
+@@ -528,7 +528,7 @@ config("default_crt") {
+       configs = [ ":dynamic_crt" ]
+     } else {
+       # Desktop Windows: static CRT.
+-      configs = [ ":static_crt" ]
++      configs = [ ":dynamic_crt" ]
+     }
+   }
+ }
